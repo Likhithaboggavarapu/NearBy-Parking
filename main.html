@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Nearby Parking</title>
+      <link rel="stylesheet" href="style.css">
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header id="pageTitle">NEARBY PARKING</header>
+
+<div class="container">
+  <!-- HOME PAGE -->
+  <div id="homePage">
+    <div class="map"></div>
+
+    <div class="filters">
+      <label for="location">Location:</label>
+      <input type="text" id="location" placeholder="Enter location...">
+      
+      <label for="from">From:</label>
+      <input type="datetime-local" id="from">
+      
+      <label for="to">To:</label>
+      <input type="datetime-local" id="to">
+      
+      <button class="btn" onclick="showParking()">Search</button>
+    </div>
+
+    <div id="parkingList" class="hidden">
+      <h3>Available Parking Spots</h3>
+      <div class="parking-list">
+        <div class="parking-card">
+          <b>ABC Mall Parking</b><br>
+          ⭐⭐⭐⭐ (4.2)<br>
+          Price: ₹50/hr<br>
+          <button class="btn" onclick="goCheckout('ABC Mall Parking', 200)">Proceed to Checkout</button>
+        </div>
+        <div class="parking-card">
+          <b>XYZ Towers Parking</b><br>
+          ⭐⭐⭐ (3.8)<br>
+          Price: ₹30/hr<br>
+          <button class="btn" onclick="goCheckout('XYZ Towers Parking', 120)">Proceed to Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASTAG RECHARGE PAGE -->
+  <div id="fastagPage" class="hidden">
+    <div class="page-section">
+      <h3>FASTag Recharge</h3>
+        <img src="Assests/FASTag-jpg.webp">
+
+      <label for="fastagVehicle">Vehicle Number</label>
+      <input type="text" id="fastagVehicle" placeholder="e.g. TN09AB1234">
+      
+      <label for="fastagAmount">Amount</label>
+      <input type="number" id="fastagAmount" placeholder="Enter amount">
+      
+      <button class="btn" onclick="doRecharge()">Recharge Now</button>
+    </div>
+  </div>
+
+  <!-- BOOKINGS PAGE -->
+  <div id="bookingPage" class="hidden">
+    <div class="page-section">
+      <h3>My Bookings</h3>
+      <div id="bookingList">
+        <p>No bookings yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT -->
+  <div id="checkoutPage" class="hidden">
+    <div class="page-section">
+      <h3>Checkout</h3>
+      <p id="parkingDetails"></p>
+      
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" placeholder="Your full name">
+      
+      <label for="vehicle">Vehicle Number</label>
+      <input type="text" id="vehicle" placeholder="e.g. TN09AB1234">
+      
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="your.email@example.com">
+      
+      <p><b>Total: ₹<span id="total"></span></b></p>
+      
+      <button class="btn" onclick="confirmBooking()">Confirm Booking</button>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION -->
+  <div id="confirmation" class="hidden">
+    <div class="page-section">
+      <h3>Booking Confirmed ✅</h3>
+      <p>Your parking slot is reserved.</p>
+      <button class="btn" onclick="showPage('homePage', 'Nearby Parking', document.getElementById('navHome'))">Back to Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<div class="bottom-nav">
+  <button id="navHome" class="active" onclick="showPage('homePage','Nearby Parking',this)"><i class="fas fa-home"></i>HOME</button>
+  <button id="navFastag" onclick="showPage('fastagPage','FASTag Recharge',this)"><i class="fas fa-car"></i>FASTAG</button>
+  <button id="navBooking" onclick="showPage('bookingPage','My Bookings',this)"><i class="fas fa-receipt"></i>BOOKINGS</button>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
